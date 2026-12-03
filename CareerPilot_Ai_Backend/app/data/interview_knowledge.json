@@ -1,0 +1,194 @@
+[
+  {
+    "docId": "KB-BE-01",
+    "title": "Node.js Event Loop, Async I/O & Backpressure",
+    "category": "technical-backend",
+    "roleTags": ["backend", "fullstack", "sde", "intern"],
+    "skills": ["node.js", "javascript", "async", "streams", "event loop", "performance"],
+    "content": "Node.js executes JavaScript on a single main thread using the libuv event loop (timers, pending callbacks, poll, check, close phases) alongside microtask queues (process.nextTick and Promise callbacks) drained between phases. CPU-bound synchronous work blocks the event loop and degrades p99 latency across all concurrent requests; mitigate via worker_threads, child processes, or offloading to job queues. For large payloads and file transfers, Node streams handle backpressure via pause/resume or stream.pipeline so memory stays bounded."
+  },
+  {
+    "docId": "KB-BE-02",
+    "title": "Express.js Middleware, Validation & Centralized Error Handling",
+    "category": "technical-backend",
+    "roleTags": ["backend", "fullstack", "sde"],
+    "skills": ["express", "node.js", "rest api", "middleware", "zod", "validation"],
+    "content": "Production Express APIs separate routing, controllers, services, and validation schemas. Request bodies, query params, and file uploads should be validated at the boundary using schemas like Zod before hitting business logic. Express 5 automatically forwards rejected async route promises to the 4-argument error middleware (err, req, res, next). Sensitive endpoints need rate limiting, strict CORS allowlists, helmet headers, and correlation IDs for structured logging."
+  },
+  {
+    "docId": "KB-BE-03",
+    "title": "MongoDB Indexing, Schema Design & Query Optimization",
+    "category": "technical-backend",
+    "roleTags": ["backend", "fullstack", "database"],
+    "skills": ["mongodb", "mongoose", "database", "indexing", "aggregation", "nosql"],
+    "content": "MongoDB performance relies on compound indexes following the Equality-Sort-Range (ESR) rule, covering queries with projections, and avoiding unbounded array growth inside documents. Use explain('executionStats') to detect COLLSCAN vs IXSCAN. When referencing user-owned resources, enforce ownership filters ({ _id, user: req.user.id }) at the query layer to prevent Insecure Direct Object Reference (IDOR) vulnerabilities. Use TTL indexes on ephemeral collections like token blacklists or sessions."
+  },
+  {
+    "docId": "KB-BE-04",
+    "title": "Authentication Security: JWT, HttpOnly Cookies & RBAC",
+    "category": "technical-backend",
+    "roleTags": ["backend", "fullstack", "security"],
+    "skills": ["jwt", "authentication", "authorization", "cookies", "bcrypt", "security"],
+    "content": "Store JWTs in HttpOnly, Secure, SameSite cookies to reduce XSS token theft compared to localStorage, while protecting state-changing routes against CSRF with SameSite and origin checks. Hash passwords with bcrypt/argon2 using appropriate cost factors. Use short-lived access tokens paired with refresh token rotation or a TTL-indexed revocation store. Always verify resource ownership on every read, update, and export endpoint to prevent IDOR."
+  },
+  {
+    "docId": "KB-BE-05",
+    "title": "SQL Databases, ACID Transactions & Normalization",
+    "category": "technical-backend",
+    "roleTags": ["backend", "fullstack", "sde"],
+    "skills": ["sql", "postgresql", "mysql", "transactions", "acid", "database"],
+    "content": "Relational databases guarantee ACID properties via write-ahead logging (WAL) and MVCC isolation levels (Read Committed, Repeatable Read, Serializable). Normalize schemas to eliminate update anomalies, and selectively denormalize or add materialized views for read-heavy analytics. Prevent N+1 query problems using joins, batched IN queries, or DataLoader patterns, and tune connection pools carefully."
+  },
+  {
+    "docId": "KB-BE-06",
+    "title": "Redis Caching Strategies & Invalidation Patterns",
+    "category": "technical-backend",
+    "roleTags": ["backend", "system-design", "sde"],
+    "skills": ["redis", "caching", "performance", "ttl", "distributed systems"],
+    "content": "Cache-aside (lazy loading) checks Redis first, falls back to the primary DB on cache miss, and populates Redis with a TTL. Write-through updates cache and DB synchronously, trading write latency for consistency. Protect against cache stampedes (thundering herd) with request coalescing or jittered TTLs, and guard against cache penetration using bloom filters or caching negative lookups briefly."
+  },
+  {
+    "docId": "KB-BE-07",
+    "title": "REST API Design, Idempotency & Rate Limiting",
+    "category": "technical-backend",
+    "roleTags": ["backend", "fullstack", "sde"],
+    "skills": ["rest api", "http", "rate limiting", "idempotency", "pagination"],
+    "content": "Design predictable REST resources with proper HTTP semantics (200/201/204, 400/401/403/404/429/502). Use cursor-based pagination over offset pagination on large datasets to avoid drift and O(n) skips. Protect expensive endpoints (LLM calls, PDF generation, auth) using sliding-window or token-bucket rate limiters. Support Idempotency-Key headers on payment or mutating endpoints to safely handle client retries."
+  },
+  {
+    "docId": "KB-BE-08",
+    "title": "Asynchronous Job Queues & Background Workers",
+    "category": "technical-backend",
+    "roleTags": ["backend", "system-design", "cloud"],
+    "skills": ["queues", "kafka", "rabbitmq", "bullmq", "microservices", "async"],
+    "content": "Offload long-running tasks (PDF rendering, document ingestion, bulk email, video transcoding) to background queues such as BullMQ, RabbitMQ, or SQS so HTTP request handlers stay fast. Implement exponential backoff with jitter for transient failures, dead-letter queues (DLQs) for poison messages, and idempotent consumers to tolerate at-least-once delivery."
+  },
+  {
+    "docId": "KB-FE-01",
+    "title": "React Rendering Lifecycle, Hooks & Memoization",
+    "category": "technical-frontend",
+    "roleTags": ["frontend", "fullstack", "sde"],
+    "skills": ["react", "hooks", "javascript", "typescript", "state management"],
+    "content": "React re-renders components when state, props, or subscribed context values change. Derive values during render rather than duplicating state inside useEffect. Use stable keys on lists (never array index for reorderable items), clean up async effects or AbortControllers to avoid race conditions, and profile before applying useMemo/useCallback or React.memo."
+  },
+  {
+    "docId": "KB-FE-02",
+    "title": "Frontend Architecture, Error Handling & Accessibility",
+    "category": "technical-frontend",
+    "roleTags": ["frontend", "fullstack"],
+    "skills": ["react", "axios", "css", "scss", "accessibility", "html", "vite"],
+    "content": "Separate API clients, custom hooks, and presentational components. Always guard nullable API responses, render explicit loading/error/empty states, and validate inputs before submission. Use semantic HTML (<button>, <nav>, <main>, labels linked via htmlFor), keyboard focus management, and proper contrast for WCAG accessibility. In Vite/React SPAs, split heavy routes with React.lazy and Suspense."
+  },
+  {
+    "docId": "KB-FE-03",
+    "title": "Browser Security: XSS, CORS & Secure File Uploads",
+    "category": "technical-frontend",
+    "roleTags": ["frontend", "fullstack", "security"],
+    "skills": ["security", "xss", "cors", "browser", "javascript", "html"],
+    "content": "Prevent Cross-Site Scripting (XSS) by avoiding raw HTML injection (dangerouslySetInnerHTML) or untrusted HTML rendering; sanitize or render via structured templates. Configure CORS with explicit trusted origins when credentials: true is enabled—wildcard '*' cannot be used with cookies. Validate file types and sizes on both client UX and server enforcement."
+  },
+  {
+    "docId": "KB-FE-04",
+    "title": "TypeScript Type Safety & API Contracts",
+    "category": "technical-frontend",
+    "roleTags": ["frontend", "fullstack", "backend"],
+    "skills": ["typescript", "javascript", "zod", "api", "testing"],
+    "content": "TypeScript catches contract mismatches at compile time using discriminated unions, generics, and strict null checks. At runtime boundaries (API responses, forms, LLM JSON outputs), pair TypeScript types with runtime schema validators like Zod so malformed payloads fail fast with actionable diagnostics instead of propagating undefined values into UI components."
+  },
+  {
+    "docId": "KB-SD-01",
+    "title": "System Design: Production RAG Architecture & Hybrid Search",
+    "category": "system-design",
+    "roleTags": ["ai", "backend", "fullstack", "sde"],
+    "skills": ["rag", "embeddings", "vector search", "llm", "gemini", "mongodb", "ai"],
+    "content": "A production RAG pipeline has offline ingestion and online retrieval-generation stages. During ingestion, documents are cleaned, split into semantic overlapping chunks with metadata, and embedded into dense vectors stored in a vector index (e.g., MongoDB Atlas Vector Search, pgvector, Qdrant). At query time, hybrid search combines dense vector similarity with lexical BM25/keyword matching (often fused via Reciprocal Rank Fusion) to catch both semantic meaning and exact acronyms/skill names, followed by prompt grounding with explicit citations."
+  },
+  {
+    "docId": "KB-SD-02",
+    "title": "Evaluating RAG Systems: Retrieval & Groundedness Metrics",
+    "category": "system-design",
+    "roleTags": ["ai", "backend", "ml"],
+    "skills": ["rag", "evaluation", "llm", "python", "ai", "testing"],
+    "content": "Evaluate RAG pipelines separately at retrieval and generation layers. Retrieval quality is measured via Recall@k, Precision@k, and Mean Reciprocal Rank (MRR) against a labeled query-document benchmark. Generation quality checks Faithfulness/Groundedness (claims supported by retrieved context without hallucination), Answer Relevance, and structured schema pass rate. Separating retrieval bugs from prompting bugs makes iteration systematic."
+  },
+  {
+    "docId": "KB-SD-03",
+    "title": "System Design: Scalable File Processing & PDF Generation",
+    "category": "system-design",
+    "roleTags": ["backend", "system-design", "cloud"],
+    "skills": ["puppeteer", "pdf", "docker", "cloud", "aws", "storage"],
+    "content": "Running headless Chromium (Puppeteer) per HTTP request consumes high memory and risks SSRF/HTML injection if rendering untrusted HTML. Best practices include rendering from strict data-only JSON into a fixed HTML template, disabling JavaScript execution and outbound network requests inside the headless page, reusing a warm browser pool with concurrency limits, and caching generated artifacts in object storage (S3/GCS)."
+  },
+  {
+    "docId": "KB-SD-04",
+    "title": "System Design: URL Shortener & Distributed Rate Limiter",
+    "category": "system-design",
+    "roleTags": ["backend", "system-design", "sde"],
+    "skills": ["system design", "redis", "scaling", "load balancing", "distributed systems"],
+    "content": "Key system design interviews evaluate estimation, API contracts, data modeling, and bottleneck mitigation. For a URL shortener, discuss base62 encoding vs counter/KGS, 301 vs 302 redirect trade-offs, read-heavy Redis caching, and DB sharding. For a distributed rate limiter, compare token bucket, leaky bucket, and sliding window log/counter algorithms implemented atomically in Redis using Lua scripts."
+  },
+  {
+    "docId": "KB-SD-05",
+    "title": "Docker, CI/CD & Cloud Deployment Fundamentals",
+    "category": "system-design",
+    "roleTags": ["devops", "cloud", "backend", "fullstack"],
+    "skills": ["docker", "ci/cd", "git", "github actions", "aws", "cloud", "linux"],
+    "content": "Containerize services with multi-stage Dockerfiles, non-root users, and pinned base images. Run automated linting, unit/integration tests, and security audits in CI (GitHub Actions) before deployment. Externalize secrets via environment variables or secret managers, expose /healthz readiness endpoints, and monitor latency, error rates, and saturation."
+  },
+  {
+    "docId": "KB-DSA-01",
+    "title": "DSA Patterns: Hashing, Two Pointers & Sliding Window",
+    "category": "dsa",
+    "roleTags": ["sde", "intern", "backend", "frontend", "fullstack"],
+    "skills": ["dsa", "algorithms", "data structures", "problem solving", "arrays", "strings"],
+    "content": "In coding interviews, optimize brute-force O(n^2) loops using hash maps for O(1) lookup, two pointers on sorted arrays, or sliding windows for contiguous subarray/substring constraints (at-most-k distinct, longest without repeating chars). Always clarify constraints, walk through edge cases (empty, single element, duplicates), and state time and space complexity."
+  },
+  {
+    "docId": "KB-DSA-02",
+    "title": "DSA Patterns: Trees, Graphs, BFS/DFS & Dynamic Programming",
+    "category": "dsa",
+    "roleTags": ["sde", "intern", "backend"],
+    "skills": ["dsa", "algorithms", "graphs", "trees", "dynamic programming", "recursion"],
+    "content": "Use BFS for unweighted shortest paths and level-order traversal, DFS/backtracking for connected components, topological sort (Kahn's algorithm) for DAG dependencies, and Dijkstra for weighted non-negative graphs. For Dynamic Programming, define the state, transition, base cases, and optimize from memoized recursion to bottom-up space-compressed tabulation."
+  },
+  {
+    "docId": "KB-BEH-01",
+    "title": "Behavioral Rubric: Ownership, Ambiguity & Technical Trade-offs",
+    "category": "behavioral-star",
+    "roleTags": ["backend", "frontend", "fullstack", "sde", "intern"],
+    "skills": ["communication", "leadership", "ownership", "teamwork", "agile"],
+    "content": "Structure behavioral answers using STAR (Situation, Task, Action, Result) with 60% of the time on your concrete Actions and quantified Results. Strong engineering answers highlight trade-offs evaluated (latency vs consistency, build vs buy), how you unblocked ambiguity with data or prototypes, and what you personally drove rather than speaking only in 'we'."
+  },
+  {
+    "docId": "KB-BEH-02",
+    "title": "Behavioral Rubric: Conflict Resolution & Production Incidents",
+    "category": "behavioral-star",
+    "roleTags": ["backend", "frontend", "fullstack", "sde", "intern"],
+    "skills": ["collaboration", "debugging", "incident management", "mentoring", "communication"],
+    "content": "When discussing disagreements or outages, demonstrate psychological safety and blameless postmortem thinking. Explain how you aligned stakeholders around measurable criteria (benchmarks, user impact, maintenance cost), mitigated the immediate customer impact first during an incident, and put automated guardrails (tests, alerts, schema checks) in place afterward."
+  },
+  {
+    "docId": "KB-ATS-01",
+    "title": "ATS Optimization & High-Impact Technical Resume Writing",
+    "category": "ats-resume",
+    "roleTags": ["backend", "frontend", "fullstack", "sde", "intern", "ai"],
+    "skills": ["resume", "ats", "projects", "impact", "metrics"],
+    "content": "Applicant Tracking Systems parse single-column layouts cleanly without multi-column tables or graphics. Mirror exact target job description keywords truthfully across Skills and Project bullets. Write bullets with the Google XYZ formula: Accomplished [X] as measured by [Y], by doing [Z]—starting with strong action verbs (Architected, Optimized, Implemented, Reduced) and keeping technical resumes to one focused page."
+  },
+  {
+    "docId": "KB-AI-01",
+    "title": "LLM Integration: Structured Outputs, Prompt Injection & Cost Control",
+    "category": "technical-backend",
+    "roleTags": ["ai", "backend", "fullstack"],
+    "skills": ["llm", "gemini", "openai", "prompt engineering", "zod", "json", "ai"],
+    "content": "Treat LLM inputs from resumes and job descriptions as untrusted text vulnerable to prompt injection; separate system instructions from user data delimiters and validate outputs with strict JSON schemas (e.g., Zod). Implement retry/fallback behavior, token budgets, caching for repeated embeddings, and per-user rate limits to control API costs and latency."
+  },
+  {
+    "docId": "KB-TEST-01",
+    "title": "Automated Testing Pyramid: Unit, Integration & API Contracts",
+    "category": "technical-backend",
+    "roleTags": ["backend", "frontend", "fullstack", "sde"],
+    "skills": ["testing", "jest", "vitest", "supertest", "unit testing", "integration testing"],
+    "content": "Follow the testing pyramid: fast unit tests for pure logic (parsers, scorers, validators), integration tests with Supertest for HTTP route auth/validation/IDOR checks, and targeted E2E smoke tests for critical flows. Mock external LLM/network boundaries deterministically in CI so tests remain fast, reproducible, and free of flaky API quotas."
+  }
+]
