@@ -1,0 +1,30 @@
+# Python Virtual Environment & Backend Data
+.venv/
+CareerPilot_Ai_Backend/.env
+CareerPilot_Ai_Backend/*.db
+CareerPilot_Ai_Backend/*.db-*
+CareerPilot_Ai_Backend/chroma_data/
+CareerPilot_Ai_Backend/__pycache__/
+**/__pycache__/
+*.pyc
+.pytest_cache/
+
+# Frontend
+CareerPilot_Ai_Frontend/node_modules/
+CareerPilot_Ai_Frontend/.env
+CareerPilot_Ai_Frontend/dist/
+
+# Build
+dist/
+build/
+
+# Logs
+*.log
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
