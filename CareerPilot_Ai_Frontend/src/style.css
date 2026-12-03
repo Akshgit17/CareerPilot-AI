@@ -1,0 +1,153 @@
+@import "./style/button.css";
+@import "./components/ui/ui.css";
+
+:root {
+    /* Warm Editorial Daylight Palette (Porcelain + Deep Spruce + Ink) */
+    --bg-canvas: #f7f6f2;
+    --bg-showcase: #efece4;
+    --bg-surface: #ffffff;
+    --bg-elevated: #f3f1eb;
+    --bg-input: #faf9f6;
+    --bg-hover: rgba(20, 20, 19, 0.045);
+
+    --border-subtle: #e5e2da;
+    --border-medium: #d5d1c6;
+    --border-focus: #0f4c46;
+
+    --text-primary: #161614;
+    --text-secondary: #52514c;
+    --text-muted: #85837c;
+
+    --brand-primary: #0f4c46;
+    --brand-primary-hover: #0b3a35;
+    --brand-tint: #e8f2f0;
+    --brand-border: #b7d7d2;
+
+    --accent-emerald: #15803d;
+    --accent-amber: #b45309;
+    --accent-rose: #be123c;
+    --accent-sky: #0369a1;
+    --accent-indigo: #3730a3;
+
+    --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font-display: "Plus Jakarta Sans", "Inter", sans-serif;
+    --font-editorial: "Newsreader", Georgia, serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 14px;
+    --radius-xl: 18px;
+
+    --shadow-card: 0 1px 2px rgba(22, 22, 20, 0.04), 0 8px 24px -12px rgba(22, 22, 20, 0.08);
+    --shadow-elevated: 0 2px 6px rgba(22, 22, 20, 0.05), 0 18px 40px -16px rgba(22, 22, 20, 0.12);
+}
+
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+    width: 100%;
+    min-height: 100vh;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+}
+
+::selection {
+    background-color: rgba(15, 76, 70, 0.14);
+    color: var(--text-primary);
+}
+
+.tabular-nums {
+    font-variant-numeric: tabular-nums;
+}
+
+.mono {
+    font-family: var(--font-mono);
+}
+
+.spin-icon {
+    animation: spinRotate 0.9s linear infinite;
+}
+
+@keyframes spinRotate {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Warm subtle architectural paper background */
+.canvas-grid {
+    position: relative;
+    background-color: var(--bg-canvas);
+    background-image: linear-gradient(
+        180deg,
+        rgba(239, 236, 228, 0.55) 0%,
+        rgba(247, 246, 242, 1) 240px
+    );
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+    outline: 2px solid rgba(15, 76, 70, 0.45);
+    outline-offset: 2px;
+}
+
+::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(22, 22, 20, 0.16);
+    border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(22, 22, 20, 0.28);
+}
+
+.workspace-skeleton {
+    width: 100%;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.skeleton-block {
+    background: linear-gradient(
+        90deg,
+        #eeece5 25%,
+        #e5e2d8 50%,
+        #eeece5 75%
+    );
+    background-size: 200% 100%;
+    animation: skeletonShimmer 1.6s ease-in-out infinite;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+}
+
+@keyframes skeletonShimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
